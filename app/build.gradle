@@ -16,7 +16,10 @@ tasks.register('copyWebAssets', Copy) {
     from(rootProject.projectDir) {
         include 'index.html', 'books.html', 'schools.html', 'curriculum.html',
                 'library.html', 'settings.html', 'reader.html',
-                'curated-books.js', 'manifest.json'
+                'curated-books.js', 'manifest.json',
+                'imperial-future.css', 'imperial-future.js',
+                'icon-192.svg', 'icon-512.svg',
+                'data/**', 'courses/**'
     }
     into layout.projectDirectory.dir('src/main/assets')
 }
