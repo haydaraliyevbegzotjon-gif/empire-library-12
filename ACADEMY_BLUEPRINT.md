@@ -134,3 +134,13 @@ Existing app files inspected:
 - `sw.js` — service worker and offline cache
 
 Important: preserve the working app and learner progress during future migrations. Before replacing existing files, fetch the latest version and verify the current blob SHA. Update the service-worker cache version whenever cached application assets change.
+
+
+## 10. First curated book collection (2026-12-27)
+
+- Added a 10-title curated collection to `books.html` using `curated-books.js`.
+- Focus: Personal Finance and Money Management, with investing foundations included.
+- Each record includes bibliographic metadata, original-language details, rights note, publisher/source link, audiobook availability note, original Academy study outline, glossary and practical assignment.
+- Copyrighted titles are not reproduced; the Academy provides original study notes only. The 1926 Clason work is marked as public domain in the United States only, with other jurisdictions requiring separate review.
+- Titles: The Psychology of Money; The Intelligent Investor; Your Money or Your Life; A Random Walk Down Wall Street; The Millionaire Next Door; I Will Teach You to Be Rich; Common Sense on Mutual Funds; The Little Book of Common Sense Investing; The Total Money Makeover; The Richest Man in Babylon.
+- The collection is currently authored in Uzbek; Russian and English catalogue localization remains a separate content task.
