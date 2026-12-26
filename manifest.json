@@ -4,8 +4,16 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
+  "background_color": "#08090f",
+  "theme_color": "#08090f",
   "lang": "uz",
-  "description": "Moliya, investitsiya, biznes va boshqaruv bo‘yicha amaliy ta’lim platformasi."
+  "description": "Moliya, investitsiya, biznes va boshqaruv bo‘yicha amaliy ta’lim platformasi.",
+  "icons": [
+    {
+      "src": "icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
