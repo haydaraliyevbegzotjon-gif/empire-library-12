@@ -1,31 +1,125 @@
 <!doctype html>
 <html lang="uz">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="Moliyaviy savodxonlik, investitsiya va biznes bo‘yicha shaxsiy bilimlar kutubxonasi">
-<link rel="manifest" href="manifest.json"><title>Imperiya kutubxonasi</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Imperiya Academy — moliya, investitsiya, biznes va boshqaruv bo‘yicha amaliy ta’lim platformasi.">
+<link rel="manifest" href="manifest.json">
+<title>Imperiya Academy</title>
 <style>
-:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#eef4ff;--muted:#a9b8cc;--gold:#e9bd69;--line:#293950}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header{padding:28px 20px 22px;background:linear-gradient(145deg,#172b46,#101827 70%);border-bottom:1px solid var(--line)}.wrap{max-width:900px;margin:auto} .eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(27px,6vw,42px);line-height:1.1;margin:9px 0}header p{color:var(--muted);margin:8px 0 0}.stats{display:flex;gap:10px;margin-top:20px}.stat{background:#ffffff0c;border:1px solid #ffffff18;border-radius:13px;padding:10px 14px;flex:1}.stat b{display:block;font-size:21px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
-main{padding:20px;max-width:900px;margin:auto}.search{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;margin-bottom:16px}.section-title{font-size:20px;margin:20px 0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.card h3{margin:0 0 5px;font-size:17px}.card p{color:var(--muted);font-size:14px;margin:0 0 13px}.tag{color:var(--gold);font-size:12px}.btn{border:1px solid #52627a;background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;font:inherit;cursor:pointer}.btn.primary{background:var(--gold);border-color:var(--gold);color:#172033;font-weight:700}.lesson{display:none;margin-top:14px;padding:17px;background:#17263b;border:1px solid #40516a;border-radius:14px}.lesson.open{display:block}.lesson h3{margin-top:0}.lesson li{margin:8px 0;color:#d6e0ee}.progress{height:7px;background:#2a3b52;border-radius:8px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}.done{color:#9fdbad;font-size:13px}footer{padding:25px 20px;color:var(--muted);text-align:center;font-size:12px}
-</style></head>
-<body><header><div class="wrap"><div class="eyebrow">Shaxsiy bilimlar tizimi</div><h1>Imperiya kutubxonasi</h1><p>Moliyaviy erkinlikdan yirik biznes qurishgacha — bilimni bosqichma-bosqich egallang.</p><div class="stats"><div class="stat"><b id="count">0/6</b><span>yakunlangan dars</span></div><div class="stat"><b id="percent">0%</b><span>umumiy rivojlanish</span></div></div></div></header>
-<main><input class="search" id="search" placeholder="Mavzu yoki darsni qidiring…"><div class="progress"><i id="bar"></i></div><h2 class="section-title">Bilim yo‘nalishlari</h2><div class="cards" id="cards"></div><section id="lesson" class="lesson" aria-live="polite"></section></main>
-<footer>Bu ta’limiy qo‘llanma. Investitsiya qarorlari oldidan mustaqil tekshiruv va risk tahlili qiling.</footer>
+:root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--text:#eef4ff;--muted:#a9b8cc;--gold:#e9bd69;--line:#293950;--green:#9fdbad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px 18px 22px;background:linear-gradient(145deg,#1a3150,#101827 75%);border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:auto}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:8px 0}header p{color:var(--muted);max-width:680px;margin:10px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:20px}.stat{background:#ffffff0c;border:1px solid #ffffff18;border-radius:13px;padding:10px 12px}.stat b{display:block;font-size:22px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+main{max-width:1000px;margin:auto;padding:20px 18px 36px}.toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:16px}
+input,select{min-width:0;width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+h2{font-size:21px;margin:22px 0 12px}.progress{height:8px;background:#2a3b52;border-radius:9px;overflow:hidden;margin:12px 0 18px}.progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+.card h3{font-size:17px;margin:4px 0}.card p{font-size:14px;color:var(--muted);margin:2px 0 12px}.tag{font-size:12px;color:var(--gold)}.card-foot{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.btn{border:1px solid #52627a;background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:10px;font:inherit;cursor:pointer}.btn.primary{background:var(--gold);border-color:var(--gold);color:#172033;font-weight:700}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lesson-panel{display:none;margin-top:18px;padding:18px;background:#142238;border:1px solid #40516a;border-radius:15px}.lesson-panel.open{display:block}.lesson-panel h3{margin:0 0 5px}.lesson-panel .intro{color:var(--muted);margin-top:0}.lesson{padding:14px 0;border-top:1px solid var(--line)}.lesson h4{margin:0 0 6px}.lesson p{margin:7px 0}.lesson .task{background:#0d192a;border-left:3px solid var(--gold);padding:10px 12px;border-radius:7px;color:#dce6f4}
+.done{color:var(--green);font-size:12px}.muted{color:var(--muted);font-size:13px}.empty{color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+footer{padding:24px 18px;color:var(--muted);text-align:center;font-size:12px;border-top:1px solid var(--line)}
+@media(max-width:520px){.toolbar{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Bilim • Amaliyot • Taraqqiyot</div>
+<h1>Imperiya Academy</h1>
+<p>Moliyaviy savodxonlikdan yirik biznes boshqaruvigacha. Har bir darsni o‘rganing, topshiriqni bajaring va rivojlanishingizni kuzating.</p>
+<div class="stats">
+<div class="stat"><b id="doneCount">0</b><span>yakunlangan dars</span></div>
+<div class="stat"><b id="totalCount">20</b><span>mavjud dars</span></div>
+<div class="stat"><b id="percent">0%</b><span>umumiy rivojlanish</span></div>
+</div></div></header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Yo‘nalish yoki darsni qidiring…" aria-label="Darslarni qidirish">
+<select id="filter" aria-label="Yo‘nalish darajasini tanlash"><option value="all">Barcha yo‘nalishlar</option><option value="foundation">Asosiy bilimlar</option><option value="growth">O‘sish va boshqaruv</option><option value="advanced">Strategik daraja</option></select>
+</div>
+<div class="progress" role="progressbar" aria-label="Umumiy o‘qish jarayoni" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><i id="bar"></i></div>
+<h2>Ta’lim yo‘nalishlari</h2>
+<div class="cards" id="cards"></div>
+<section id="lessonPanel" class="lesson-panel" aria-live="polite"></section>
+</main>
+<footer>Imperiya Academy — mustaqil ta’lim loyihasi. Materiallar ta’limiy maqsadda; investitsiya bo‘yicha shaxsiy tavsiya yoki kafolatlangan daromad va’dasi emas.</footer>
 <script>
-const data=[
-{ id:'money',icon:'💰',name:'Pul boshqaruvi',desc:'Byudjet, jamg‘arma va pul oqimi.',level:'1-bosqich',lessons:[['Shaxsiy byudjet','Daromad va xarajatlarni yozib boring. Xarajatlarni zaruriy, muhim va ixtiyoriy guruhlarga ajrating. Har oy reja va haqiqiy natijani solishtiring.'],['Favqulodda jamg‘arma','Kutilmagan holatlar uchun alohida zaxira yarating. Avval kichik maqsad qo‘ying, keyin zarur xarajatlarning bir necha oyiga yetadigan miqdorga oshiring.']]},
-{ id:'invest',icon:'📈',name:'Investitsiya asoslari',desc:'Aksiya, obligatsiya, risk va diversifikatsiya.',level:'2-bosqich',lessons:[['Aksiya va obligatsiya','Aksiya kompaniyadagi ulushni, obligatsiya esa qarz majburiyatini anglatadi. Daromad kafolatlanmaydi; emitent, muddat, komissiya va valyuta riskini o‘rganing.'],['Risk va diversifikatsiya','Barcha mablag‘ni bitta aktivga joylamang. Turli aktivlar va sohalar bo‘yicha taqsimlash ayrim risklarni kamaytirishi mumkin, ammo zarar ehtimolini yo‘q qilmaydi.']]},
-{ id:'business',icon:'🏢',name:'Biznes qurish',desc:'Biznes modeli, mijoz, savdo va foyda.',level:'3-bosqich',lessons:[['Biznes modeli','Kimning qaysi muammosini hal qilishingizni aniqlang. Taklif, mijoz, narx, xarajat va sotuv kanalini bitta sodda modelda yozing.'],['Pul oqimi va foyda','Tushum foyda degani emas. Tushumdan tannarx, operatsion xarajat, soliq va qarz to‘lovlarini ayiring. Pul oqimini muntazam kuzating.']]},
-{ id:'account',icon:'🧾',name:'Buxgalteriya va tahlil',desc:'Balans, foyda-zarar va moliyaviy hisobot.',level:'4-bosqich',lessons:[['Uch asosiy hisobot','Balans aktiv, majburiyat va kapitalni ko‘rsatadi. Foyda-zarar hisoboti davr natijasini, pul oqimi hisoboti esa pul kirimi-chiqimini ko‘rsatadi.']]},
-{ id:'realestate',icon:'🏠',name:'Ko‘chmas mulk',desc:'Ijara daromadi, xarajatlar va baholash.',level:'5-bosqich',lessons:[['Ijara rentabelligi','Yillik sof ijara daromadini mulkning jami xarajatiga nisbatan hisoblang. Ta’mir, bo‘sh turish, soliq va boshqaruv xarajatlarini unutmang.']]},
-{ id:'strategy',icon:'🌍',name:'Strategiya va boshqaruv',desc:'Jamoa, tizim, kengayish va uzoq muddatli fikrlash.',level:'6-bosqich',lessons:[['Tizim qurish','Jarayonlarni hujjatlashtiring, o‘lchanadigan ko‘rsatkichlar belgilang va vazifalarni mas’ullarga taqsimlang. Sifat nazoratisiz tez kengayish xavfli.']]}
+const curriculum = [
+{id:"money",icon:"💰",name:"Shaxsiy moliya",level:"foundation",label:"1 • Poydevor",desc:"Byudjet, jamg‘arma, qarz va pul psixologiyasi.",lessons:[
+{title:"Shaxsiy byudjet tuzish",body:"Byudjet — pulingiz qayerdan kelishi va qayerga ketishini oldindan belgilash tizimi. Bir oy davomida barcha daromad va xarajatlarni yozing. Xarajatlarni zaruriy, muhim va ixtiyoriy guruhlarga ajrating. Reja tuzing va oy oxirida reja bilan haqiqiy natijani solishtiring.",task:"Oxirgi 30 kunlik xarajatlaringizni uch guruhga ajrating. Keyingi oy uchun bitta aniq tejash maqsadini belgilang."},
+{title:"Favqulodda zaxira va qarzlar",body:"Favqulodda zaxira ish, sog‘liq yoki uy bilan bog‘liq kutilmagan xarajatlarda qarzga murojaat qilish ehtiyojini kamaytiradi. Avval kichik zaxira yarating, keyin zarur oylik xarajatlaringizning bir necha oyiga yetkazishni maqsad qiling. Qarzlarni foiz stavkasi, muddati va jarimalari bo‘yicha ro‘yxatlang.",task:"Barcha qarz va majburiyatlaringizni yozing. Eng qimmat qarzni aniqlang va zaxira uchun kichik haftalik badal belgilang."}]},
+{id:"psychology",icon:"🧠",name:"Pul psixologiyasi",level:"foundation",label:"1 • Poydevor",desc:"Moliyaviy odatlar, xulq-atvor va qarorlar.",lessons:[
+{title:"Pulga oid odatlarni anglash",body:"Moliyaviy qarorlar faqat matematikaga emas, odatlar, hissiyotlar va muhitga ham bog‘liq. Xarid qilishdan oldin ehtiyoj, imkoniyat va uzoq muddatli oqibatni tekshiring. Reklama yoki boshqalarning turmush tarzi sizning moliyaviy rejangizni boshqarmasin.",task:"Oxirgi uchta rejasiz xaridingizni yozing. Har biri qanday hissiyot yoki vaziyat sabab bo‘lganini aniqlang."},
+{title:"Murakkab foiz va vaqt",body:"Murakkab foizda daromad avvalgi daromadga ham hisoblanadi. Vaqt va muntazamlik natijaga kuchli ta’sir qiladi, lekin bozor daromadi o‘zgaruvchan va kafolatlanmagan. Inflyatsiya, komissiya va soliqlarni ham hisobga olish zarur.",task:"Boshlang‘ich mablag‘, oylik badal va taxminiy yillik stavkani yozib, turli muddatlar natijasini solishtiring."}]},
+{id:"invest",icon:"📈",name:"Investitsiya asoslari",level:"foundation",label:"2 • Investitsiya",desc:"Aksiya, obligatsiya, fondlar va risk.",lessons:[
+{title:"Aksiya va obligatsiya farqi",body:"Aksiya kompaniyadagi ulushni bildiradi; uning narxi o‘sishi yoki tushishi, dividend esa berilmasligi mumkin. Obligatsiya qarz qimmatli qog‘ozi bo‘lib, emitent shartlarga muvofiq foiz va asosiy qarzni qaytarishni zimmasiga oladi. Emitentning to‘lovga qobiliyati muhim riskdir.",task:"Bitta aksiya va bitta obligatsiya misolini toping. Emitent, daromad manbai, muddat va asosiy risklarni taqqoslang."},
+{title:"Diversifikatsiya va risk",body:"Diversifikatsiya mablag‘ni turli aktiv, soha va hududlarga taqsimlash orqali ayrim o‘ziga xos risklarni kamaytirishi mumkin. U bozor pasayishidan to‘liq himoya qilmaydi. Investitsiya muddati, valyuta, likvidlik, komissiya va yo‘qotishga chidamlilikni baholang.",task:"Namunaviy portfel tuzing va har bir aktiv nima sababdan kiritilganini bir jumlada tushuntiring. Bu haqiqiy xarid topshirig‘i emas."}]},
+{id:"analysis",icon:"🔎",name:"Kompaniya tahlili",level:"growth",label:"3 • Tahlil",desc:"Biznes sifati, hisobotlar va baholash.",lessons:[
+{title:"Kompaniyaning uchta moliyaviy hisoboti",body:"Balans ma’lum sanadagi aktivlar, majburiyatlar va kapitalni ko‘rsatadi. Foyda-zarar hisoboti davr ichidagi tushum va xarajatlarni jamlaydi. Pul oqimi hisoboti operatsion, investitsion va moliyalashtirish pul harakatini ko‘rsatadi. Uchalasini birgalikda o‘qish kerak.",task:"Ochiq hisobot e’lon qiladigan kompaniyani tanlang va uning tushumi, sof foydasi hamda operatsion pul oqimini toping."},
+{title:"Biznes qiymatini tushunish",body:"Kompaniya qiymati kelajakdagi pul oqimi, o‘sish istiqboli, risk va kapital qiymatiga bog‘liq. P/E kabi ko‘rsatkichlar faqat o‘xshash kompaniyalar bilan va biznes xususiyatini hisobga olib taqqoslanganda mazmunli. Bitta ko‘rsatkich asosida xulosa qilmang.",task:"Ikki bir sohadagi kompaniyaning daromad o‘sishi, qarzi va foyda marjasini taqqoslang."}]},
+{id:"business",icon:"🏢",name:"Tadbirkorlik va biznes modeli",level:"foundation",label:"4 • Biznes",desc:"Mijoz muammosi, taklif, savdo va foyda.",lessons:[
+{title:"Mijoz muammosidan biznes g‘oyasigacha",body:"Yaxshi biznes mijoz uchun muhim muammoni hal qiladi. Avval mijoz kimligini, muammo qanchalik tez-tez uchrashini va hozir qanday yechilishini aniqlang. Keyin taklifingizning farqi va mijoz to‘lashga tayyorligini tekshiring.",task:"Bitta biznes g‘oyangiz uchun mijoz, muammo, yechim va to‘lovga tayyorlikni bir sahifada yozing."},
+{title:"Tushum, xarajat va foyda",body:"Tushum — sotuvdan kelgan pul; foyda — tegishli xarajatlar ayirilgandan keyingi natija. O‘zgaruvchan va doimiy xarajatlarni ajrating. Zararsizlik nuqtasi sotuv hajmi qachon jami xarajatlarni qoplashini ko‘rsatadi.",task:"Mahsulot narxi, bir dona tannarxi va oylik doimiy xarajatlar asosida zararsizlik uchun nechta dona sotish kerakligini hisoblang."}]},
+{id:"accounting",icon:"🧾",name:"Buxgalteriya va korporativ moliya",level:"growth",label:"5 • Moliya",desc:"Hisobot, tannarx, budjet va nazorat.",lessons:[
+{title:"Debet, kredit va hisob intizomi",body:"Buxgalteriya operatsiyalarni tizimli qayd etadi. Har bir xo‘jalik operatsiyasi hujjat bilan tasdiqlanishi, to‘g‘ri davr va hisobvaraqqa kiritilishi kerak. Debet va kredit yozuvlari ikkiyoqlama yozuv tizimining qismlaridir; ular oddiygina kirim va chiqim degani emas.",task:"Uchta oddiy operatsiyani tanlang: egasining kapital kiritishi, tovar xaridi va mijozdan tushum. Ularning aktiv, majburiyat, kapital va daromadga ta’sirini yozing."},
+{title:"Budjet va pul oqimini boshqarish",body:"Budjet reja va javobgarlikni belgilaydi. Pul oqimi foyda bilan bir xil emas: savdo qarzga amalga oshirilsa, foyda qayd etilishi mumkin, lekin pul keyin keladi. Debitorlik, kreditorlik, zaxira va to‘lov muddatlarini nazorat qiling.",task:"Kichik biznes uchun bir oylik pul oqimi jadvalini tuzing: boshlang‘ich qoldiq, tushum, to‘lovlar va yakuniy qoldiq."}]},
+{id:"realestate",icon:"🏠",name:"Ko‘chmas mulk",level:"growth",label:"6 • Aktivlar",desc:"Ijara, rentabellik, xarajat va risk.",lessons:[
+{title:"Ijara mulkining daromadliligini hisoblash",body:"Faqat ijara tushumiga qarab qaror qilmang. Bo‘sh turish, ta’mir, soliq, sug‘urta, boshqaruv va moliyalashtirish xarajatlarini hisobga oling. Sof operatsion daromadni mulkni sotib olish va tayyorlash xarajatlari bilan taqqoslang.",task:"Bir mulk bo‘yicha taxminiy yillik ijara, bo‘sh turish va barcha xarajatlarni hisoblab, sof daromadni toping."},
+{title:"Mulkni tekshirish va risk",body:"Mulk hujjatlari, egalik huquqi, qarzdorlik, qurilish sifati, kommunikatsiya, joylashuv va ijarachilar talabi tekshirilishi kerak. Likvidlik past bo‘lishi, narx tushishi yoki ta’mir kutilganidan qimmatga tushishi mumkin.",task:"Ko‘chmas mulk sotib olishdan oldingi tekshiruv uchun kamida 12 bandli ro‘yxat tuzing."}]},
+{id:"operations",icon:"⚙️",name:"Ishlab chiqarish va operatsiyalar",level:"growth",label:"7 • Operatsiya",desc:"Jarayon, sifat, zaxira va samaradorlik.",lessons:[
+{title:"Jarayonni xaritalash",body:"Mahsulot yoki xizmat mijozga yetguncha bajariladigan bosqichlarni yozib chiqing. Har bosqich uchun mas’ul, vaqt, xarajat va sifat mezonini belgilang. Takroriy kechikishlar ko‘pincha jarayonning tor joyini ko‘rsatadi.",task:"Oddiy buyurtma jarayonini 5–8 bosqichga ajrating va eng ko‘p vaqt yo‘qotiladigan joyni aniqlang."},
+{title:"Zaxira va sifat nazorati",body:"Ortiqcha zaxira pulni bog‘lab qo‘yadi; kam zaxira esa sotuvni yo‘qotishga olib kelishi mumkin. Talab, yetkazib berish muddati va saqlash xarajatlarini kuzating. Sifat standartlari va qayta aloqa tizimini yarating.",task:"Mahsulot uchun minimal zaxira darajasi va sifatni tekshirishning uch mezonini belgilang."}]},
+{id:"leadership",icon:"🤝",name:"Rahbarlik va jamoa",level:"advanced",label:"8 • Boshqaruv",desc:"Kadrlar, delegatsiya va natija ko‘rsatkichlari.",lessons:[
+{title:"Maqsad va ko‘rsatkichlar",body:"Yaxshi maqsad aniq, o‘lchanadigan va muddatli bo‘ladi. Natija ko‘rsatkichlari biznes maqsadiga bog‘lanishi kerak. Faqat ko‘p ishlashni emas, mijozga qiymat va moliyaviy natijani o‘lchang.",task:"Bir bo‘lim uchun 90 kunlik bitta maqsad va uni o‘lchaydigan uchta ko‘rsatkich yozing."},
+{title:"Delegatsiya va javobgarlik",body:"Rahbar hamma ishni o‘zi bajarishi emas, to‘g‘ri odamga aniq natija va vakolat berishi kerak. Vazifa, muddat, sifat mezoni va hisobot tartibini kelishib oling. Nazoratni mikroboshqaruvga aylantirmang.",task:"Takroriy vazifalardan birini tanlang va uni topshirish uchun qisqa yo‘riqnoma tuzing."}]},
+{id:"holding",icon:"🌐",name:"Holding va xalqaro biznes",level:"advanced",label:"9 • Kengayish",desc:"Kompaniya tuzilmasi, bozor va xaridlar.",lessons:[
+{title:"Holding tuzilmasi nima?",body:"Holding bir nechta kompaniya yoki aktivlardagi ulushlarni boshqaruvchi tuzilma bo‘lishi mumkin. Bunday tuzilma nazorat, kapital taqsimoti va risklarni ajratishga yordam berishi mumkin, lekin huquqiy, soliq va boshqaruv xarajatlari bor. Har bir mamlakat qonunlari alohida tekshiriladi.",task:"Uchta turli biznesga ega guruh uchun sodda tashkiliy diagramma chizing va har bir kompaniyaning vazifasini yozing."},
+{title:"Yangi bozorga chiqish va kompaniya sotib olish",body:"Xalqaro kengayishda talab, raqobat, valyuta, qonunchilik, logistika va mahalliy hamkorlar tahlil qilinadi. Kompaniya sotib olishdan oldin moliyaviy, huquqiy, soliq, operatsion va mijozlar bo‘yicha tekshiruv — due diligence o‘tkaziladi.",task:"Bir mamlakat va bir sohani tanlang. Bozorga kirishdagi beshta imkoniyat va beshta xavfni yozing."}]},
+{id:"strategy",icon:"♟️",name:"Strategik fikrlash",level:"advanced",label:"10 • Strategiya",desc:"Uzoq muddatli qaror, raqobat va kapital.",lessons:[
+{title:"Uzoq muddatli strategiya",body:"Strategiya — nimaga e’tibor berish va nimadan voz kechishni tanlash. Missiya, mijoz, raqobat ustunligi, resurs va o‘lchanadigan maqsadlarni bir-biriga bog‘lang. Rejani ma’lumotlar o‘zgarganda yangilashga tayyor bo‘ling.",task:"O‘zingiz qurmoqchi bo‘lgan biznes uchun 5 yillik yo‘nalish va dastlabki 12 oylik uchta ustuvor vazifani yozing."},
+{title:"Kapitalni taqsimlash",body:"Kapitalni yangi loyiha, mavjud biznesni kengaytirish, qarzni kamaytirish yoki zaxirada saqlash o‘rtasida taqsimlash kerak bo‘ladi. Kutilayotgan daromad bilan birga risk, likvidlik, vaqt va muqobil imkoniyat xarajatini baholang.",task:"Uchta loyiha variantini kutilayotgan foyda, boshlang‘ich kapital, muddat va asosiy risk bo‘yicha jadvalda taqqoslang."}]}
 ];
-const key='imperiya-progress-v1';let done=JSON.parse(localStorage.getItem(key)||'[]');
-function update(){document.getElementById('count').textContent=done.length+'/6';document.getElementById('percent').textContent=Math.round(done.length/6*100)+'%';document.getElementById('bar').style.width=(done.length/6*100)+'%'}
-function render(){let q=document.getElementById('search').value.toLowerCase();document.getElementById('cards').innerHTML=data.filter(x=>(x.name+' '+x.desc+' '+x.lessons.flat().join(' ')).toLowerCase().includes(q)).map(x=>'<article class="card"><div class="tag">'+x.level+'</div><h3>'+x.icon+' '+x.name+'</h3><p>'+x.desc+'</p><div class="done">'+(done.includes(x.id)?'✓ Yakunlangan':'Boshlash uchun oching')+'</div><button class="btn" onclick="openTopic(\''+x.id+'\')">Darslarni ko‘rish</button></article>').join('')}
-function openTopic(id){let x=data.find(a=>a.id===id);let el=document.getElementById('lesson');el.classList.add('open');el.innerHTML='<h3>'+x.icon+' '+x.name+'</h3>'+x.lessons.map((l,i)=>'<h4>'+(i+1)+'. '+l[0]+'</h4><p>'+l[1]+'</p>').join('')+'<button class="btn primary" onclick="mark(\''+id+'\')">'+(done.includes(id)?'Yakunlangan ✓':'Yo‘nalishni yakunladim')+'</button>';el.scrollIntoView({behavior:'smooth',block:'start'})}
-function mark(id){if(!done.includes(id))done.push(id);localStorage.setItem(key,JSON.stringify(done));update();render();openTopic(id)}
-document.getElementById('search').addEventListener('input',render);render();update();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+const STORAGE_KEY="imperia-academy-progress-v2";
+let completed=new Set();
+try{completed=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));}catch(e){completed=new Set();}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify([...completed]));}catch(e){}}
+function updateStats(){
+ const total=curriculum.reduce((n,c)=>n+c.lessons.length,0),done=completed.size,pct=Math.round(done/total*100);
+ $("doneCount").textContent=done;$("totalCount").textContent=total;$("percent").textContent=pct+"%";
+ $("bar").style.width=pct+"%";$("progress").setAttribute("aria-valuenow",String(pct));
+}
+function renderCards(){
+ const q=$("search").value.trim().toLocaleLowerCase("uz"),filter=$("filter").value;
+ const list=curriculum.filter(c=>(filter==="all"||c.level===filter)&&[c.name,c.desc,...c.lessons.map(l=>l.title+" "+l.body)].join(" ").toLocaleLowerCase("uz").includes(q));
+ $("cards").innerHTML=list.map(c=>{
+ const done=c.lessons.filter((l,i)=>completed.has(c.id+"-"+i)).length;
+ return '<article class="card"><div class="tag">'+c.label+'</div><h3>'+c.icon+' '+c.name+'</h3><p>'+c.desc+'</p><div class="card-foot"><span class="muted">'+done+'/'+c.lessons.length+' dars</span><button class="btn" data-open="'+c.id+'">O‘rganish</button></div></article>';
+ }).join("")||'<div class="empty">Bu so‘rov bo‘yicha dars topilmadi.</div>';
+}
+function openTopic(id){
+ const c=curriculum.find(x=>x.id===id);if(!c)return;
+ const panel=$("lessonPanel");
+ panel.innerHTML='<h3>'+c.icon+' '+c.name+'</h3><p class="intro">'+c.desc+'</p>'+c.lessons.map((l,i)=>{
+ const key=c.id+"-"+i,done=completed.has(key);
+ return '<article class="lesson"><h4>'+(i+1)+'. '+l.title+'</h4><p>'+l.body+'</p><p class="task"><strong>Amaliy topshiriq:</strong> '+l.task+'</p><button class="btn '+(done?'':'primary')+'" data-toggle="'+key+'">'+(done?'Yakunlandi ✓':'Darsni yakunladim')+'</button></article>';
+ }).join("");
+ panel.classList.add("open");panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("cards").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openTopic(b.dataset.open);});
+$("lessonPanel").addEventListener("click",e=>{
+ const b=e.target.closest("[data-toggle]");if(!b)return;
+ const key=b.dataset.toggle;if(completed.has(key))completed.delete(key);else completed.add(key);
+ save();updateStats();renderCards();
+ const topic=curriculum.find(c=>key.startsWith(c.id+"-"));if(topic)openTopic(topic.id);
+});
+$("search").addEventListener("input",renderCards);$("filter").addEventListener("change",renderCards);
+renderCards();updateStats();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
