@@ -6,6 +6,8 @@ on:
       - 'app/**'
       - '*.html'
       - '*.json'
+      - '*.js'
+      - 'reader.html'
       - 'build.gradle'
       - 'settings.gradle'
       - '.github/workflows/android-apk.yml'
