@@ -1,5 +1,5 @@
-const CACHE="imperiya-academy-v7-settings";
-const ASSETS=["./","./index.html","./manifest.json","./books.html","./schools.html","./curriculum.html","./library.html","./settings.html"];
+const CACHE="imperiya-academy-v8-curated-books";
+const ASSETS=["./","./index.html","./manifest.json","./books.html","./schools.html","./curriculum.html","./library.html","./settings.html","./curated-books.js"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
