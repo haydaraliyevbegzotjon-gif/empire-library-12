@@ -1,0 +1,237 @@
+{
+  "version": "1.0",
+  "defaultLanguage": "uz",
+  "supportedLanguages": [
+    "uz",
+    "ru",
+    "en"
+  ],
+  "level": "advanced",
+  "schools": [
+    {
+      "id": "personal-finance",
+      "names": {
+        "uz": "Shaxsiy moliya va pul boshqaruvi",
+        "ru": "Личные финансы и управление деньгами",
+        "en": "Personal Finance and Money Management"
+      },
+      "descriptions": {
+        "uz": "Byudjet, jamg‘arma, qarz, pul oqimi va moliyaviy maqsadlar.",
+        "ru": "Бюджет, сбережения, долги, денежный поток и финансовые цели.",
+        "en": "Budgeting, saving, debt, cash flow and financial goals."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "investing",
+      "names": {
+        "uz": "Investitsiya va kapital bozorlari",
+        "ru": "Инвестиции и рынки капитала",
+        "en": "Investing and Capital Markets"
+      },
+      "descriptions": {
+        "uz": "Aksiyalar, obligatsiyalar, fondlar, portfel, risk va kapital taqsimoti.",
+        "ru": "Акции, облигации, фонды, портфель, риски и распределение капитала.",
+        "en": "Stocks, bonds, funds, portfolios, risk and capital allocation."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "entrepreneurship",
+      "names": {
+        "uz": "Tadbirkorlik va biznes qurish",
+        "ru": "Предпринимательство и создание бизнеса",
+        "en": "Entrepreneurship and Business Building"
+      },
+      "descriptions": {
+        "uz": "Mijoz muammosi, biznes modeli, bozor sinovi va kompaniya o‘sishi.",
+        "ru": "Проблемы клиентов, бизнес-модель, проверка рынка и рост компании.",
+        "en": "Customer problems, business models, market validation and company growth."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "sales",
+      "names": {
+        "uz": "Savdo, muzokara va savdogarlik mahorati",
+        "ru": "Продажи, переговоры и торговые навыки",
+        "en": "Sales, Negotiation and Trading Skills"
+      },
+      "descriptions": {
+        "uz": "Ehtiyojni aniqlash, taklif, muzokara, e’tirozlar va halol sotuv.",
+        "ru": "Выявление потребностей, предложения, переговоры, возражения и честные продажи.",
+        "en": "Needs discovery, proposals, negotiation, objections and ethical selling."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "psychology",
+      "names": {
+        "uz": "Inson psixologiyasi va xulq-atvor",
+        "ru": "Психология человека и поведение",
+        "en": "Human Psychology and Behaviour"
+      },
+      "descriptions": {
+        "uz": "Qarorlar, motivatsiya, hissiyotlar, kognitiv xatolar va empatiya.",
+        "ru": "Решения, мотивация, эмоции, когнитивные ошибки и эмпатия.",
+        "en": "Decision-making, motivation, emotions, cognitive biases and empathy."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "leadership",
+      "names": {
+        "uz": "Rahbarlik va insonlarni boshqarish",
+        "ru": "Лидерство и управление людьми",
+        "en": "Leadership and People Management"
+      },
+      "descriptions": {
+        "uz": "Jamoa, yollash, delegatsiya, motivatsiya va tashkilot madaniyati.",
+        "ru": "Команда, найм, делегирование, мотивация и культура организации.",
+        "en": "Teams, hiring, delegation, motivation and organisational culture."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "marketing",
+      "names": {
+        "uz": "Marketing, brending va mijozlar o‘sishi",
+        "ru": "Маркетинг, брендинг и рост клиентской базы",
+        "en": "Marketing, Branding and Customer Growth"
+      },
+      "descriptions": {
+        "uz": "Bozor segmentatsiyasi, pozitsiyalash, reklama va mijoz tajribasi.",
+        "ru": "Сегментация рынка, позиционирование, продвижение и клиентский опыт.",
+        "en": "Market segmentation, positioning, promotion and customer experience."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "strategy",
+      "names": {
+        "uz": "Strategik fikrlash va raqobat ustunligi",
+        "ru": "Стратегическое мышление и конкурентное преимущество",
+        "en": "Strategic Thinking and Competitive Advantage"
+      },
+      "descriptions": {
+        "uz": "Uzoq muddatli tanlovlar, sanoat tahlili, ustunlik va ijro.",
+        "ru": "Долгосрочный выбор, анализ отрасли, преимущества и реализация.",
+        "en": "Long-term choices, industry analysis, advantage and execution."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "real-estate",
+      "names": {
+        "uz": "Ko‘chmas mulk va real aktivlar",
+        "ru": "Недвижимость и реальные активы",
+        "en": "Real Estate and Physical Assets"
+      },
+      "descriptions": {
+        "uz": "Ijara iqtisodiyoti, baholash, mulk boshqaruvi va aktivlar.",
+        "ru": "Экономика аренды, оценка, управление недвижимостью и активы.",
+        "en": "Rental economics, valuation, property management and assets."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "holding",
+      "names": {
+        "uz": "Holdinglar va korporativ boshqaruv",
+        "ru": "Холдинги и корпоративное управление",
+        "en": "Holding Companies and Corporate Governance"
+      },
+      "descriptions": {
+        "uz": "Guruh tuzilmasi, sho‘ba korxonalar, nazorat va kapital taqsimoti.",
+        "ru": "Структура группы, дочерние компании, контроль и распределение капитала.",
+        "en": "Group structure, subsidiaries, oversight and capital allocation."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "accounting",
+      "names": {
+        "uz": "Buxgalteriya va korporativ moliya",
+        "ru": "Бухгалтерский учёт и корпоративные финансы",
+        "en": "Accounting and Corporate Finance"
+      },
+      "descriptions": {
+        "uz": "Moliyaviy hisobotlar, tannarx, budjet, pul oqimi va tahlil.",
+        "ru": "Финансовая отчётность, себестоимость, бюджет, денежный поток и анализ.",
+        "en": "Financial statements, costing, budgeting, cash flow and analysis."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "economics",
+      "names": {
+        "uz": "Iqtisodiyot va global bozorlar",
+        "ru": "Экономика и глобальные рынки",
+        "en": "Economics and Global Markets"
+      },
+      "descriptions": {
+        "uz": "Inflyatsiya, foiz stavkalari, valyuta, savdo va iqtisodiy sikllar.",
+        "ru": "Инфляция, процентные ставки, валюты, торговля и экономические циклы.",
+        "en": "Inflation, interest rates, currencies, trade and economic cycles."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "law-risk",
+      "names": {
+        "uz": "Biznes huquqi, muvofiqlik va risk",
+        "ru": "Бизнес-право, комплаенс и риски",
+        "en": "Business Law, Compliance and Risk"
+      },
+      "descriptions": {
+        "uz": "Shartnomalar, soliq, mehnat, mulk huquqi va ichki nazorat.",
+        "ru": "Договоры, налоги, трудовое право, собственность и внутренний контроль.",
+        "en": "Contracts, tax, employment, property rights and internal controls."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "personal-development",
+      "names": {
+        "uz": "Shaxsiy rivojlanish, intizom va samaradorlik",
+        "ru": "Личное развитие, дисциплина и продуктивность",
+        "en": "Personal Development, Discipline and Productivity"
+      },
+      "descriptions": {
+        "uz": "Vaqt, odatlar, diqqat, o‘rganish va barqaror ish tizimi.",
+        "ru": "Время, привычки, внимание, обучение и устойчивая система работы.",
+        "en": "Time, habits, focus, learning and sustainable work systems."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    },
+    {
+      "id": "technology-ai",
+      "names": {
+        "uz": "Texnologiya, sun’iy intellekt va avtomatlashtirish",
+        "ru": "Технологии, искусственный интеллект и автоматизация",
+        "en": "Technology, AI and Business Automation"
+      },
+      "descriptions": {
+        "uz": "Raqamli vositalar, AI, ma’lumotlar va biznes jarayonlarini avtomatlashtirish.",
+        "ru": "Цифровые инструменты, ИИ, данные и автоматизация бизнес-процессов.",
+        "en": "Digital tools, AI, data and business process automation."
+      },
+      "initialBookTarget": 10,
+      "contentStatus": "planned"
+    }
+  ]
+}
