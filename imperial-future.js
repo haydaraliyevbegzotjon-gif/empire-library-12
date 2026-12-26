@@ -6,4 +6,15 @@ if(p.fontSize==='large')document.body.classList.add('large-text');if(p.fontSize=
 const brand=document.createElement('div');brand.className='ia-brand';brand.innerHTML='<span class="ia-mark">IA</span><span><span class="ia-kicker">THE IMPERIAL KNOWLEDGE HOUSE</span><br>IMPERIA ACADEMY</span>';
 const head=document.querySelector('header .wrap, header .site-head, header>div');if(head&&!head.querySelector('.ia-brand')){brand.style.marginBottom='16px';head.insertBefore(brand,head.firstChild)}
 if(location.pathname.endsWith('/index.html')||location.pathname.endsWith('/')){const splash=document.createElement('div');splash.className='ia-splash';splash.innerHTML='<div class="ia-splash-inner"><div class="ia-splash-mark">IA</div><div class="ia-splash-title">IMPERIA</div><div class="ia-splash-sub">ACADEMY · KNOWLEDGE · LEGACY</div><div class="ia-splash-line"></div></div>';document.body.prepend(splash);setTimeout(()=>splash.remove(),3200)}
+
+const installBtn=document.createElement('button');
+installBtn.type='button';installBtn.className='ia-install-btn';installBtn.textContent='＋ Ilovani o‘rnatish';
+installBtn.setAttribute('aria-label','Imperiya Academy ilovasini bosh ekranga o‘rnatish');
+Object.assign(installBtn.style,{position:'fixed',right:'16px',bottom:'18px',zIndex:'9998',padding:'13px 17px',border:'1px solid #d9b56d',borderRadius:'999px',background:'linear-gradient(135deg,#d9b56d,#f2d99b)',color:'#17131f',font:'700 14px system-ui',boxShadow:'0 8px 28px #0008',cursor:'pointer'});
+document.body.appendChild(installBtn);
+let installPrompt=null;
+const showHelp=()=>{let box=document.getElementById('ia-install-help');if(!box){box=document.createElement('div');box.id='ia-install-help';Object.assign(box.style,{position:'fixed',inset:'0',zIndex:'9999',background:'#000b',display:'grid',placeItems:'center',padding:'20px'});box.innerHTML='<section style="max-width:390px;width:100%;padding:22px;border-radius:18px;background:#151321;color:#fff;border:1px solid #d9b56d;font:15px/1.6 system-ui"><button id="ia-install-close" style="float:right;background:transparent;color:#fff;border:0;font-size:24px">×</button><div style="font-size:12px;letter-spacing:2px;color:#d9b56d">IMPERIA ACADEMY</div><h2 style="margin:8px 0">Bosh ekranga saqlash</h2><p>Chrome brauzerida yuqoridagi <b>⋮</b> menyuni bosing.</p><p><b>“Ilovani o‘rnatish”</b> yoki <b>“Bosh ekranga qo‘shish”</b> bandini tanlang.</p><p>Keyin <b>O‘rnatish / Qo‘shish</b> tugmasini bosing. Ikonka telefoningiz ekranida paydo bo‘ladi.</p></section>';document.body.appendChild(box);box.querySelector('#ia-install-close').onclick=()=>box.remove();box.addEventListener('click',e=>{if(e.target===box)box.remove()})}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.textContent='↓ Ilovani o‘rnatish'});
+installBtn.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else showHelp()});
+window.addEventListener('appinstalled',()=>{installBtn.remove()});
 })();
