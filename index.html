@@ -23,11 +23,18 @@ h2{font-size:21px;margin:22px 0 12px}.progress{height:8px;background:#2a3b52;bor
 .lesson-panel{display:none;margin-top:18px;padding:18px;background:#142238;border:1px solid #40516a;border-radius:15px}.lesson-panel.open{display:block}.lesson-panel h3{margin:0 0 5px}.lesson-panel .intro{color:var(--muted);margin-top:0}.lesson{padding:14px 0;border-top:1px solid var(--line)}.lesson h4{margin:0 0 6px}.lesson p{margin:7px 0}.lesson .task{background:#0d192a;border-left:3px solid var(--gold);padding:10px 12px;border-radius:7px;color:#dce6f4}
 .done{color:var(--green);font-size:12px}.muted{color:var(--muted);font-size:13px}.empty{color:var(--muted);padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px}
 footer{padding:24px 18px;color:var(--muted);text-align:center;font-size:12px;border-top:1px solid var(--line)}
+.settings-trigger{position:absolute;right:18px;top:18px}.site-head{position:relative}
+.settings-overlay{display:none;position:fixed;inset:0;background:#000b;z-index:20;padding:18px;overflow:auto}.settings-overlay.open{display:grid;place-items:center}
+.settings-dialog{width:min(100%,520px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 70px #0008}
+.settings-dialog h2{margin:0 0 8px}.setting-row{padding:13px 0;border-top:1px solid var(--line)}.setting-row label{display:block;font-weight:650;margin-bottom:7px}.setting-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+body.light-mode{--bg:#f3f6fb;--panel:#fff;--panel2:#e8eef7;--text:#172033;--muted:#52627a;--line:#d4deea}
+body.large-text{font-size:18px}body.large-text .card p,body.large-text .lesson p{font-size:16px}
+body.compact-text{font-size:14px}body.compact-text .card p,body.compact-text .lesson p{font-size:13px}
 @media(max-width:520px){.toolbar{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:19px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<header><div class="wrap site-head"><button class="btn settings-trigger" id="openSettings" aria-haspopup="dialog" aria-controls="settingsOverlay">⚙️ Sozlamalar</button>
 <div class="eyebrow">Bilim • Amaliyot • Taraqqiyot</div>
 <h1>Imperiya Academy</h1>
 <p>Moliyaviy savodxonlikdan yirik biznes boshqaruvigacha. Har bir darsni o‘rganing, topshiriqni bajaring va rivojlanishingizni kuzating.</p>
@@ -111,7 +118,7 @@ strategy:[
 };
 curriculum.forEach(topic=>{if(advancedLessons[topic.id])topic.lessons.push(...advancedLessons[topic.id]);});
 
-const STORAGE_KEY="imperia-academy-progress-v2";
+const STORAGE_KEY="imperia-academy-progress-v2";\nconst PREF_KEY="imperia-academy-preferences-v1";
 let completed=new Set();
 try{completed=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));}catch(e){completed=new Set();}
 const $=id=>document.getElementById(id);
