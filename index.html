@@ -33,7 +33,7 @@ footer{padding:24px 18px;color:var(--muted);text-align:center;font-size:12px;bor
 <p>Moliyaviy savodxonlikdan yirik biznes boshqaruvigacha. Har bir darsni o‘rganing, topshiriqni bajaring va rivojlanishingizni kuzating.</p>
 <div class="stats">
 <div class="stat"><b id="doneCount">0</b><span>yakunlangan dars</span></div>
-<div class="stat"><b id="totalCount">20</b><span>mavjud dars</span></div>
+<div class="stat"><b id="totalCount">33</b><span>mavjud dars</span></div>
 <div class="stat"><b id="percent">0%</b><span>umumiy rivojlanish</span></div>
 </div></div></header>
 <main>
@@ -83,6 +83,33 @@ const curriculum = [
 {title:"Uzoq muddatli strategiya",body:"Strategiya — nimaga e’tibor berish va nimadan voz kechishni tanlash. Missiya, mijoz, raqobat ustunligi, resurs va o‘lchanadigan maqsadlarni bir-biriga bog‘lang. Rejani ma’lumotlar o‘zgarganda yangilashga tayyor bo‘ling.",task:"O‘zingiz qurmoqchi bo‘lgan biznes uchun 5 yillik yo‘nalish va dastlabki 12 oylik uchta ustuvor vazifani yozing."},
 {title:"Kapitalni taqsimlash",body:"Kapitalni yangi loyiha, mavjud biznesni kengaytirish, qarzni kamaytirish yoki zaxirada saqlash o‘rtasida taqsimlash kerak bo‘ladi. Kutilayotgan daromad bilan birga risk, likvidlik, vaqt va muqobil imkoniyat xarajatini baholang.",task:"Uchta loyiha variantini kutilayotgan foyda, boshlang‘ich kapital, muddat va asosiy risk bo‘yicha jadvalda taqqoslang."}]}
 ];
+
+const advancedLessons = {
+money:[
+{title:"Jamg‘arma maqsadi va pul oqimi",body:"Jamg‘arma maqsadini aniq summa va muddat bilan belgilang. Oylik pul oqimini daromad, majburiy xarajat, o‘zgaruvchan xarajat va jamg‘arma bo‘yicha kuzating. Daromad kelgan zahoti jamg‘arma ulushini ajratish odatni mustahkamlaydi.",task:"Keyingi 90 kun uchun jamg‘arma maqsadini belgilang. Har hafta qancha ajratishingizni va natijani qayerda qayd etishingizni yozing."}],
+psychology:[
+{title:"Xulq-atvor xatolari va moliyaviy qaror",body:"Odamlar ba’zan yo‘qotishdan qo‘rqib, zararli aktivni uzoq ushlab turadi yoki boshqalar xarid qilayotgani uchun shoshiladi. Bunday holatlarni kamaytirish uchun qaror mezonlarini oldindan yozing, ma’lumotni tekshiring va qarorni hissiyot kuchli paytda qabul qilmang.",task:"Katta xarid yoki investitsiyadan oldin foydalanadigan 5 savolli tekshiruv ro‘yxatini tuzing."}],
+invest:[
+{title:"Investitsiya muddati va likvidlik",body:"Investitsiya tanlovi pul qachon kerak bo‘lishiga bog‘liq. Qisqa muddatda kerak bo‘ladigan mablag‘ni keskin o‘zgaruvchan aktivlarga joylashtirish majburiy sotuv xavfini oshiradi. Likvidlik — aktivni katta chegirmasiz pulga aylantirish imkonidir.",task:"Maqsadlaringizni 1 yilgacha, 1–5 yil va 5 yildan ortiq muddatlarga ajrating. Har biri uchun likvidlik talabini yozing."}],
+analysis:[
+{title:"Daromad sifati va qarz yukini baholash",body:"Hisobotdagi foyda pul oqimi bilan tasdiqlanadimi, debitorlik juda tez o‘syaptimi, qarz to‘lovlari operatsion pul oqimiga nisbatan qanchalik katta — shu savollar muhim. Bir martalik daromadni doimiy operatsion natijadan ajrating.",task:"Ochiq hisobotdan sof foyda, operatsion pul oqimi va jami qarzni toping. Ular orasidagi farqni 5–6 jumlada izohlang."}],
+business:[
+{title:"Bozor hajmi va mijozni tekshirish",body:"Bozorni umumiy katta raqam bilan emas, real xizmat ko‘rsatishingiz mumkin bo‘lgan mijozlar va hudud bilan baholang. Suhbat, kichik sinov savdosi va oldindan buyurtma mijozning haqiqiy qiziqishini taxmindan ajratishga yordam beradi.",task:"10 nafar ehtimoliy mijoz bilan suhbat uchun 5 ta neytral savol yozing. Javoblardan qanday xulosa chiqarishingizni belgilang."}],
+accounting:[
+{title:"Tannarx va foyda marjasini hisoblash",body:"Tannarx mahsulot yoki xizmatni yaratish va yetkazish bilan bog‘liq xarajatlarni qamrab oladi. Yalpi foyda tushumdan sotilgan mahsulot tannarxini ayirish orqali topiladi. Marjani foizda ko‘rish narx, xarajat va samaradorlikni solishtirishga yordam beradi.",task:"Bitta mahsulot uchun material, mehnat, qadoq va yetkazish xarajatlarini yozing. Sotuv narxini belgilab, yalpi foyda va marjani hisoblang."}],
+realestate:[
+{title:"Ko‘chmas mulk investitsiyasining pul oqimi",body:"Ijara daromadini baholashda bo‘sh turish davri, ta’mir zaxirasi, boshqaruv, kommunal to‘lovlar va soliqlarni unutmang. Kredit ishlatilsa, foiz va asosiy qarz to‘lovlari pul oqimiga ta’sir qiladi. Ijobiy pul oqimi bozor narxi o‘sishidan alohida baholanishi kerak.",task:"Namunaviy ijara mulki uchun oylik tushum va barcha xarajatlar jadvalini tuzing. Bo‘sh turish 1 oyga uzaysa natija qanday o‘zgarishini hisoblang."}],
+operations:[
+{title:"Birlik iqtisodiyoti va samaradorlik",body:"Bir dona mahsulot yoki bitta buyurtma bo‘yicha tushum va o‘zgaruvchan xarajatni hisoblash birlik iqtisodiyotini ko‘rsatadi. Buyurtma ko‘payishi har doim foyda ko‘payishini anglatmaydi: chegirma, qaytarish, yetkazish va xizmat xarajatlari marjani kamaytirishi mumkin.",task:"Bitta buyurtma uchun tushum, o‘zgaruvchan xarajat va hissa marjasini hisoblang. Marjani yaxshilashning ikki usulini taklif qiling."}],
+leadership:[
+{title:"Jamoa tuzilmasi va rag‘bat",body:"Vazifalar va qaror vakolatlari aniq bo‘lmasa, ish takrorlanadi yoki muhim masala egasiz qoladi. Lavozim tavsifi, natija mezoni va muntazam fikr-mulohaza tizimi jamoani muvofiqlashtiradi. Rag‘bat faqat miqdorni emas, sifat va mijoz natijasini ham hisobga olishi kerak.",task:"Kichik biznes uchun 3 ta lavozimni belgilang. Har biri uchun asosiy vazifa, vakolat va 2 ta o‘lchovli natija yozing."}],
+holding:[
+{title:"Korporativ boshqaruv va risklarni ajratish",body:"Bir nechta kompaniyani boshqarishda har bir yuridik shaxsning hisoboti, bank hisobi, shartnomalari va javobgarligini tartibli ajratish muhim. Guruh darajasida kapital taqsimoti, audit, manfaatlar to‘qnashuvi va ichki nazorat siyosati kerak bo‘ladi. Tuzilmani tashkil etishdan oldin mahalliy yurist va soliq mutaxassisi bilan tekshiring.",task:"Uch kompaniyali guruh uchun kim qaysi qarorni qabul qilishi va qaysi hisobotni qachon topshirishini ko‘rsatuvchi sodda boshqaruv jadvali tuzing."}],
+strategy:[
+{title:"Raqobat ustunligi va strategik tanlov",body:"Barqaror ustunlik mijoz uchun muhim qiymatni raqiblardan yaxshiroq yoki boshqacha yetkazishdan keladi. Bu xarajat samaradorligi, kuchli brend, maxsus bilim, tarmoq yoki xizmat sifati bo‘lishi mumkin. Har bir imkoniyatni quvish o‘rniga resursga mos ustuvor yo‘nalishni tanlang.",task:"Tanlagan biznesingiz uchun uchta raqobatchini yozing. Sizning farqingiz, uni himoya qiladigan omil va o‘lchovli natijani belgilang."}]
+};
+curriculum.forEach(topic=>{if(advancedLessons[topic.id])topic.lessons.push(...advancedLessons[topic.id]);});
+
 const STORAGE_KEY="imperia-academy-progress-v2";
 let completed=new Set();
 try{completed=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]"));}catch(e){completed=new Set();}
