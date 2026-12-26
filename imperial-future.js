@@ -1,0 +1,9 @@
+/* Shared Imperial Future brand layer */
+(()=>{const s=localStorage.getItem('ia-settings-v1');let p={};try{p=s?JSON.parse(s):{}}catch(e){}
+const palettes={black:{bg:'#08090f',gold:'#d9b56d',purple:'#7652a8',blue:'#55a9e8'},purple:{bg:'#100b19',gold:'#e5c27f',purple:'#9667c7',blue:'#62a9db'},blue:{bg:'#080e18',gold:'#c5b9a0',purple:'#554b83',blue:'#66baf0'},emerald:{bg:'#07120f',gold:'#d6bd78',purple:'#536b70',blue:'#54bca7'}};
+const c=palettes[p.theme]||palettes.black;const root=document.documentElement;root.style.setProperty('--ia-bg',c.bg);root.style.setProperty('--ia-gold',c.gold);root.style.setProperty('--ia-purple',c.purple);root.style.setProperty('--ia-blue',c.blue);
+if(p.fontSize==='large')document.body.classList.add('large-text');if(p.fontSize==='small')document.body.style.fontSize='14px';if(p.motion===false)root.style.setProperty('scroll-behavior','auto');
+const brand=document.createElement('div');brand.className='ia-brand';brand.innerHTML='<span class="ia-mark">IA</span><span><span class="ia-kicker">THE IMPERIAL KNOWLEDGE HOUSE</span><br>IMPERIA ACADEMY</span>';
+const head=document.querySelector('header .wrap, header .site-head, header>div');if(head&&!head.querySelector('.ia-brand')){brand.style.marginBottom='16px';head.insertBefore(brand,head.firstChild)}
+if(location.pathname.endsWith('/index.html')||location.pathname.endsWith('/')){const splash=document.createElement('div');splash.className='ia-splash';splash.innerHTML='<div class="ia-splash-inner"><div class="ia-splash-mark">IA</div><div class="ia-splash-title">IMPERIA</div><div class="ia-splash-sub">ACADEMY · KNOWLEDGE · LEGACY</div><div class="ia-splash-line"></div></div>';document.body.prepend(splash);setTimeout(()=>splash.remove(),3200)}
+})();
