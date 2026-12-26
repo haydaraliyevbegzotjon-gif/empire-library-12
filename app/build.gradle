@@ -14,7 +14,7 @@ android {
 
 tasks.register('copyWebAssets', Copy) {
     from(rootProject.projectDir) {
-        include 'index.html', 'books.html', 'schools.html', 'curriculum.html', 'library.html', 'manifest.json'
+        include 'index.html', 'books.html', 'schools.html', 'curriculum.html', 'library.html', 'settings.html', 'manifest.json'
     }
     into layout.projectDirectory.dir('src/main/assets')
 }
