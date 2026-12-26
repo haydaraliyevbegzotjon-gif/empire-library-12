@@ -1,0 +1,247 @@
+{
+  "version": "1.0",
+  "courseId": "behavioral-finance",
+  "schoolId": "personal-finance",
+  "title": {
+    "uz": "Pul psixologiyasi va xulq-atvor moliyasi",
+    "ru": "Психология денег и поведенческие финансы",
+    "en": "Money Psychology and Behavioral Finance"
+  },
+  "languagePrimary": "uz",
+  "supportedLanguages": [
+    "uz",
+    "ru",
+    "en"
+  ],
+  "level": "advanced",
+  "status": "syllabus-draft",
+  "moduleCount": 16,
+  "modules": [
+    {
+      "id": "foundations",
+      "order": 1,
+      "title": {
+        "uz": "Moliya qarorlarining nazariy poydevori"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "prospect-theory",
+      "order": 2,
+      "title": {
+        "uz": "Istiqbol nazariyasi va yo‘qotishdan qochish"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "heuristics-biases",
+      "order": 3,
+      "title": {
+        "uz": "Evristikalar va kognitiv og‘ishlar"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "overconfidence",
+      "order": 4,
+      "title": {
+        "uz": "Ishonch, nazorat illyuziyasi va bilim chegarasi"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "emotion-time",
+      "order": 5,
+      "title": {
+        "uz": "Hissiyotlar, stress va vaqt bo‘yicha tanlov"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "mental-accounting",
+      "order": 6,
+      "title": {
+        "uz": "Mental hisob va pulni turli qutilarga ajratish"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "social-influence",
+      "order": 7,
+      "title": {
+        "uz": "Ijtimoiy ta’sir, olomon xulqi va maqom iste’moli"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "saving-behavior",
+      "order": 8,
+      "title": {
+        "uz": "Xulq-atvor va jamg‘arma qarorlari"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "investor-behavior",
+      "order": 9,
+      "title": {
+        "uz": "Investor xulqi va portfel xatolari"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "market-efficiency",
+      "order": 10,
+      "title": {
+        "uz": "Bozor samaradorligi va arbitraj chegaralari"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "bubbles-crises",
+      "order": 11,
+      "title": {
+        "uz": "Bozor pufaklari, vahima va moliyaviy inqirozlar"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "behavioral-corporate-finance",
+      "order": 12,
+      "title": {
+        "uz": "Xulq-atvor korporativ moliyasi"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "bayesian-thinking",
+      "order": 13,
+      "title": {
+        "uz": "Qarorlar ilmi: ehtimollik va Bayescha fikrlash"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "risk-controls",
+      "order": 14,
+      "title": {
+        "uz": "Xulqiy xatarlarni boshqarish tizimi"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "experiments-evidence",
+      "order": 15,
+      "title": {
+        "uz": "Eksperiment, dalil va ilmiy tekshiruv"
+      },
+      "status": "outline"
+    },
+    {
+      "id": "capstone",
+      "order": 16,
+      "title": {
+        "uz": "Yakuniy integratsiya: kapital egasining qaror tizimi"
+      },
+      "status": "outline"
+    }
+  ],
+  "bibliography": [
+    {
+      "title": "Behavioral Finance: Psychology, Decision-Making, and Markets",
+      "authors": [
+        "Lucy F. Ackert",
+        "Richard Deaves"
+      ],
+      "role": "core-textbook",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Investor Behavior: The Psychology of Financial Planning and Investing",
+      "authors": [
+        "H. Kent Baker",
+        "Victor Ricciardi"
+      ],
+      "role": "research-collection",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Beyond Greed and Fear",
+      "authors": [
+        "Hersh Shefrin"
+      ],
+      "role": "advanced-reference",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Inefficient Markets: An Introduction to Behavioral Finance",
+      "authors": [
+        "Andrei Shleifer"
+      ],
+      "role": "advanced-reference",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Behavioral Finance",
+      "authors": [
+        "William Forbes"
+      ],
+      "role": "textbook",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Thinking, Fast and Slow",
+      "authors": [
+        "Daniel Kahneman"
+      ],
+      "role": "psychology-foundation",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Misbehaving",
+      "authors": [
+        "Richard H. Thaler"
+      ],
+      "role": "history-and-cases",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Your Money and Your Brain",
+      "authors": [
+        "Jason Zweig"
+      ],
+      "role": "popular-science-supplement",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "The Behavioral Investor",
+      "authors": [
+        "Daniel Crosby"
+      ],
+      "role": "practitioner-supplement",
+      "rightsStatus": "unverified"
+    },
+    {
+      "title": "Predictably Irrational",
+      "authors": [
+        "Dan Ariely"
+      ],
+      "role": "popular-science-supplement",
+      "rightsStatus": "unverified"
+    }
+  ],
+  "assessment": {
+    "quizzes": 15,
+    "caseStudies": 25,
+    "dataExercises": 20,
+    "decisionJournal": 10,
+    "capstone": 30
+  },
+  "rightsPolicy": "Full copyrighted text or full translations require explicit rights-holder permission or a suitable licence. User-uploaded scans do not grant rights. Otherwise create original teaching material, analysis, exercises and quizzes.",
+  "references": [
+    "https://ects.ieu.edu.tr/new/syllabus.php?course_code=ITF+413&section=itf.ieu.edu.tr",
+    "https://www.bwl.uni-mannheim.de/en/weber/teaching/fin-620-behavioral-finance/",
+    "https://ocw.mit.edu/courses/14-127-behavioral-economics-and-finance-spring-2004/",
+    "https://english.phbs.pku.edu.cn/Syllabus_BehavioralFinance_LinlinMa.pdf"
+  ]
+}
